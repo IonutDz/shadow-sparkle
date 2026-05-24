@@ -1,0 +1,19 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a78bfa"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <!-- 4-pointed star -->
+  <path fill="url(#gem)" d="
+    M 50 6
+    C 52 32, 56 42, 58 44
+    C 60 46, 68 48, 94 50
+    C 68 52, 60 54, 58 56
+    C 56 58, 52 68, 50 94
+    C 48 68, 44 58, 42 56
+    C 40 54, 32 52, 6 50
+    C 32 48, 40 46, 42 44
+    C 44 42, 48 32, 50 6 Z"/>
+</svg>

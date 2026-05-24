@@ -1,0 +1,21 @@
+#!/bin/bash
+# Waybar AI chat panel — toggle a GTK4 layer-shell overlay.
+
+PANEL="$HOME/.local/share/ai-chat/panel.py"
+
+case "${1:-status}" in
+  status)
+    printf '{"text":"✦","tooltip":"AI Chat","class":"ai"}\n'
+    ;;
+
+  launch)
+    if pgrep -f "python3 $PANEL" &>/dev/null; then
+      pkill -TERM -f "python3 $PANEL"
+    else
+      mon="$(hyprctl activeworkspace -j | jq -r '.monitor')"
+      GDK_BACKEND=wayland LD_PRELOAD=/usr/lib/libgtk4-layer-shell.so \
+        python3 "$PANEL" "$mon" &>/dev/null &
+      disown
+    fi
+    ;;
+esac
